@@ -1,0 +1,63 @@
+[package]
+name = "blog-backend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web framework
+axum = "0.7"
+axum-extra = { version = "0.9", features = ["cookie"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "fs", "trace", "compression"] }
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "sqlite", "chrono", "uuid"] }
+
+# Authentication & Cryptography
+bcrypt = "0.15"
+jsonwebtoken = "9.2"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Date & Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json"] }
+
+# Configuration
+dotenv = "0.15"
+
+# Validation
+validator = { version = "0.18", features = ["derive"] }
+regex = "1.10"
+
+# HTML sanitization
+ammonia = "4.0"
+html-escape = "0.2"
+
+# Monitoring
+prometheus = { version = "0.13", features = ["process"] }
+
+# Security
+tower-sessions = "0.12"
+
+# Optional features
+[features]
+default = []
+sentry = ["sentry-tracing"]
+
+[dependencies.sentry-tracing]
+version = "0.32"
+optional = true
